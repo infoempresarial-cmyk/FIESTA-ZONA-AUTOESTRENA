@@ -1,0 +1,397 @@
+:root {
+  --bg-dark: #07090e;
+  --card-bg: rgba(16, 22, 36, 0.85);
+  --gold-light: #fff0b3;
+  --gold-main: #e6b84c;
+  --gold-dark: #b38222;
+  --royal-blue: #1652c5;
+  --royal-glow: #2979ff;
+  --silver: #e2e8f0;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(22, 82, 197, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(230, 184, 76, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(22, 82, 197, 0.22) 0%, transparent 50%);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Destellos dorados sutiles de fondo */
+.confetti-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, var(--gold-light), transparent),
+    radial-gradient(2.5px 2.5px at 75% 15%, var(--gold-main), transparent),
+    radial-gradient(2px 2px at 40% 70%, var(--gold-light), transparent),
+    radial-gradient(3px 3px at 85% 60%, var(--royal-glow), transparent),
+    radial-gradient(2px 2px at 10% 85%, var(--silver), transparent);
+  background-size: 350px 350px;
+  opacity: 0.65;
+  z-index: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   APARTADO 1: HERO Y LOGO
+========================================== */
+.hero-section {
+  text-align: center;
+  padding: 1rem 0 2rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.pin-auto-svg {
+  width: 78px;
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(41, 121, 255, 0.55));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  margin-top: 0.25rem;
+}
+
+.brand-main {
+  font-weight: 900;
+  font-size: 1.65rem;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.brand-sub {
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 5.5px;
+  color: var(--silver);
+  margin-top: 4px;
+}
+
+.script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.2rem, 8vw, 4.8rem);
+  font-weight: 400;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-main) 60%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.05;
+  margin-bottom: -0.3rem;
+  filter: drop-shadow(0 2px 10px rgba(230, 184, 76, 0.3));
+}
+
+.block-title {
+  font-size: clamp(2rem, 6vw, 3.3rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.gold-year {
+  color: var(--gold-main);
+}
+
+.event-date {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.45rem 1.3rem;
+  border-radius: 50px;
+  background: linear-gradient(90deg, rgba(22, 82, 197, 0.35), rgba(230, 184, 76, 0.25));
+  border: 1px solid rgba(230, 184, 76, 0.45);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+}
+
+/* ==========================================
+   CONTADOR REGRESIVO
+========================================== */
+.countdown-wrapper {
+  margin-top: 2.2rem;
+}
+
+.countdown-label {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--silver);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.time-box {
+  background: var(--card-bg);
+  border: 1px solid rgba(230, 184, 76, 0.4);
+  border-radius: 16px;
+  padding: 1.15rem 0.5rem;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.6),
+    inset 0 0 18px rgba(22, 82, 197, 0.25);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.time-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-light);
+}
+
+.time-number {
+  display: block;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 20%, var(--silver) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.time-text {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold-main);
+}
+
+.status-msg {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  font-size: 1.05rem;
+}
+
+.gold-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold-main), var(--royal-glow), var(--gold-main), transparent);
+  margin: 2rem 0 2.5rem;
+  opacity: 0.7;
+}
+
+/* ==========================================
+   APARTADO 2: KARAOKE Y REPRODUCTOR
+========================================== */
+.section-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.script-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.4rem;
+  color: var(--gold-main);
+  display: block;
+  margin-bottom: -0.2rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.section-desc {
+  color: var(--silver);
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+}
+
+/* Reproductor */
+.player-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(41, 121, 255, 0.45);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  margin-bottom: 2rem;
+}
+
+.player-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(90deg, rgba(22, 82, 197, 0.45), rgba(10, 14, 24, 0.9));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.now-playing-badge {
+  background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+  color: #07090e;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+
+#currentSingerTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #030407;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-frame iframe,
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.video-placeholder {
+  text-align: center;
+  padding: 2rem;
+  color: var(--silver);
+}
+
+.mic-icon {
+  font-size: 3rem;
+  margin-bottom: 0.6rem;
+  filter: drop-shadow(0 0 12px rgba(230, 184, 76, 0.5));
+}
+
+/* Botones de Integrantes */
+.singers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.singer-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(22, 82, 197, 0.22), rgba(14, 19, 31, 0.92));
+  color: var(--white);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.singer-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-main);
+  background: linear-gradient(145deg, rgba(22, 82, 197, 0.45), rgba(20, 27, 45, 0.95));
+  box-shadow: 0 8px 20px rgba(22, 82, 197, 0.35);
+}
+
+.singer-btn.active {
+  border-color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(230, 184, 76, 0.25), rgba(22, 82, 197, 0.45));
+  box-shadow: 0 0 20px rgba(230, 184, 76, 0.35);
+}
+
+.play-circle {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal-glow), var(--royal-blue));
+  border: 1.5px solid var(--silver);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--white);
+  transition: all 0.25s ease;
+}
+
+.singer-btn.active .play-circle,
+.singer-btn:hover .play-circle {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+  color: #07090e;
+  border-color: var(--white);
+}
+
+.singer-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.singer-name {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-title {
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .countdown-grid {
+    gap: 0.5rem;
+  }
+  .time-box {
+    padding: 0.85rem 0.25rem;
+  }
+}
