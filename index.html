@@ -9,34 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="page-home">
   <!-- Partículas festivas doradas -->
   <div class="confetti-bg" aria-hidden="true"></div>
 
-  <main class="container">
-    <!-- ==========================================
-         APARTADO 1: ENCABEZADO Y CONTADOR
-    =========================================== -->
+  <main class="container home-center">
     <section class="hero-section">
       <!-- Logo vectorizado Zona Auto Estrena -->
       <div class="brand-logo">
         <svg class="pin-auto-svg" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Ondas inferiores -->
           <ellipse cx="60" cy="112" rx="42" ry="10" stroke="#FFFFFF" stroke-width="3.5" opacity="0.85"/>
           <ellipse cx="60" cy="112" rx="26" ry="6" stroke="#FFFFFF" stroke-width="3"/>
-          <!-- Pin blanco -->
           <path d="M60 8C35.147 8 15 28.147 15 53C15 79.5 60 112 60 112C60 112 105 79.5 105 53C105 28.147 84.853 8 60 8Z" fill="#FFFFFF"/>
-          <!-- Círculo interior oscuro -->
           <circle cx="60" cy="51" r="35" fill="#090B10"/>
-          <!-- Silueta del auto frontal -->
           <path d="M38 45L43 32C44.2 29.2 46.8 27.5 49.8 27.5H70.2C73.2 27.5 75.8 29.2 77 32L82 45" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="33" y="44" width="54" height="19" rx="6" stroke="#FFFFFF" stroke-width="4" fill="#090B10"/>
-          <!-- Faros -->
           <circle cx="43" cy="53.5" r="3.5" fill="#FFFFFF"/>
           <path d="M73 53.5H80" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Parrilla -->
           <rect x="52" y="51" width="16" height="5" rx="2" stroke="#FFFFFF" stroke-width="2.5"/>
-          <!-- Llantas -->
           <path d="M38 63V69C38 70.6569 39.3431 72 41 72H45C46.6569 72 48 70.6569 48 69V63" stroke="#FFFFFF" stroke-width="3.5"/>
           <path d="M72 63V69C72 70.6569 73.3431 72 75 72H79C80.6569 72 82 70.6569 82 69V63" stroke="#FFFFFF" stroke-width="3.5"/>
         </svg>
@@ -74,36 +64,14 @@
         </div>
         <p id="countdown-status" class="status-msg"></p>
       </div>
-    </section>
 
-    <div class="gold-divider"></div>
-
-    <!-- ==========================================
-         APARTADO 2: KARAOKE POR INTEGRANTE
-    =========================================== -->
-    <section class="karaoke-section">
-      <div class="section-header">
-        <span class="script-subtitle">¡A cantar se ha dicho!</span>
-        <h2 class="section-title">KARAOKE DE INTEGRANTES</h2>
-        <p class="section-desc">Selecciona a un compañero para abrir su pista en pantalla</p>
+      <!-- Botón para pasar a la Página 2 -->
+      <div class="nav-cta-wrapper">
+        <a href="karaoke.html" class="cta-gold-btn">
+          <span>🎤 IR AL KARAOKE DE INTEGRANTES</span>
+          <span class="arrow">→</span>
+        </a>
       </div>
-
-      <!-- Visor de Video Karaoke -->
-      <div class="player-card" id="playerCard">
-        <div class="player-top-bar">
-          <span class="now-playing-badge">EN ESCENARIO</span>
-          <h3 id="currentSingerTitle">Selecciona un integrante abajo</h3>
-        </div>
-        <div class="video-frame" id="videoContainer">
-          <div class="video-placeholder">
-            <div class="mic-icon">🎤</div>
-            <p>Haz clic en cualquiera de los botones de abajo para reproducir su karaoke</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Lista de Botones (Se llenan automáticamente desde script.js) -->
-      <div class="singers-grid" id="singersList"></div>
     </section>
   </main>
 

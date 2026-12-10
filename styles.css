@@ -29,7 +29,6 @@ body {
   position: relative;
 }
 
-/* Destellos dorados sutiles de fondo */
 .confetti-bg {
   position: fixed;
   inset: 0;
@@ -48,17 +47,26 @@ body {
 .container {
   max-width: 960px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2rem 1.25rem 3.5rem;
   position: relative;
   z-index: 1;
 }
 
+/* Centrado vertical para Página 1 */
+.home-center {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 /* ==========================================
-   APARTADO 1: HERO Y LOGO
+   PÁGINA 1: HERO, LOGO Y CONTADOR
 ========================================== */
 .hero-section {
   text-align: center;
-  padding: 1rem 0 2rem;
+  width: 100%;
 }
 
 .brand-logo {
@@ -69,7 +77,7 @@ body {
 }
 
 .pin-auto-svg {
-  width: 78px;
+  width: 82px;
   height: auto;
   filter: drop-shadow(0 0 14px rgba(41, 121, 255, 0.55));
 }
@@ -84,7 +92,7 @@ body {
 
 .brand-main {
   font-weight: 900;
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   letter-spacing: 2px;
   color: var(--white);
 }
@@ -99,7 +107,7 @@ body {
 
 .script-title {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(3.2rem, 8vw, 4.8rem);
+  font-size: clamp(3.4rem, 8vw, 5rem);
   font-weight: 400;
   background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-main) 60%, var(--gold-dark) 100%);
   -webkit-background-clip: text;
@@ -110,7 +118,7 @@ body {
 }
 
 .block-title {
-  font-size: clamp(2rem, 6vw, 3.3rem);
+  font-size: clamp(2.1rem, 6vw, 3.5rem);
   font-weight: 900;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -123,8 +131,8 @@ body {
 
 .event-date {
   display: inline-block;
-  margin-top: 0.75rem;
-  padding: 0.45rem 1.3rem;
+  margin-top: 0.85rem;
+  padding: 0.45rem 1.4rem;
   border-radius: 50px;
   background: linear-gradient(90deg, rgba(22, 82, 197, 0.35), rgba(230, 184, 76, 0.25));
   border: 1px solid rgba(230, 184, 76, 0.45);
@@ -134,15 +142,12 @@ body {
   color: var(--gold-light);
 }
 
-/* ==========================================
-   CONTADOR REGRESIVO
-========================================== */
 .countdown-wrapper {
-  margin-top: 2.2rem;
+  margin-top: 2.3rem;
 }
 
 .countdown-label {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   letter-spacing: 3px;
   color: var(--silver);
   margin-bottom: 1rem;
@@ -152,8 +157,8 @@ body {
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-  max-width: 580px;
+  gap: 0.9rem;
+  max-width: 600px;
   margin: 0 auto;
 }
 
@@ -161,7 +166,7 @@ body {
   background: var(--card-bg);
   border: 1px solid rgba(230, 184, 76, 0.4);
   border-radius: 16px;
-  padding: 1.15rem 0.5rem;
+  padding: 1.2rem 0.5rem;
   box-shadow: 
     0 10px 25px rgba(0, 0, 0, 0.6),
     inset 0 0 18px rgba(22, 82, 197, 0.25);
@@ -176,7 +181,7 @@ body {
 
 .time-number {
   display: block;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
   font-weight: 900;
   background: linear-gradient(180deg, #ffffff 20%, var(--silver) 100%);
   -webkit-background-clip: text;
@@ -187,7 +192,7 @@ body {
 .time-text {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 2px;
   color: var(--gold-main);
@@ -200,17 +205,107 @@ body {
   font-size: 1.05rem;
 }
 
-.gold-divider {
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(90deg, transparent, var(--gold-main), var(--royal-glow), var(--gold-main), transparent);
-  margin: 2rem 0 2.5rem;
-  opacity: 0.7;
+/* Botón Principal hacia Karaoke */
+.nav-cta-wrapper {
+  margin-top: 2.5rem;
+}
+
+.cta-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+  color: #07090e;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(230, 184, 76, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-gold-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(230, 184, 76, 0.65);
+}
+
+.cta-gold-btn .arrow {
+  font-size: 1.2rem;
+  transition: transform 0.25s ease;
+}
+
+.cta-gold-btn:hover .arrow {
+  transform: translateX(4px);
 }
 
 /* ==========================================
-   APARTADO 2: KARAOKE Y REPRODUCTOR
+   PÁGINA 2: BARRA SUPERIOR Y KARAOKE
 ========================================== */
+.top-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(230, 184, 76, 0.25);
+  flex-wrap: wrap;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 50px;
+  background: rgba(22, 82, 197, 0.28);
+  border: 1px solid rgba(41, 121, 255, 0.5);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: rgba(22, 82, 197, 0.55);
+  border-color: var(--gold-main);
+  color: var(--gold-light);
+}
+
+.brand-logo-compact {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pin-auto-svg-sm {
+  width: 36px;
+  height: auto;
+}
+
+.brand-text-compact {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-main-sm {
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+
+.brand-sub-sm {
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  color: var(--gold-main);
+}
+
 .section-header {
   text-align: center;
   margin-bottom: 1.8rem;
@@ -218,14 +313,14 @@ body {
 
 .script-subtitle {
   font-family: 'Great Vibes', cursive;
-  font-size: 2.4rem;
+  font-size: 2.5rem;
   color: var(--gold-main);
   display: block;
   margin-bottom: -0.2rem;
 }
 
 .section-title {
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
   font-weight: 800;
   letter-spacing: 2px;
   color: var(--white);
@@ -237,7 +332,6 @@ body {
   margin-top: 0.4rem;
 }
 
-/* Reproductor */
 .player-card {
   background: var(--card-bg);
   border: 1px solid rgba(41, 121, 255, 0.45);
@@ -303,7 +397,6 @@ body {
   filter: drop-shadow(0 0 12px rgba(230, 184, 76, 0.5));
 }
 
-/* Botones de Integrantes */
 .singers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -324,8 +417,6 @@ body {
   cursor: pointer;
   font-family: 'Montserrat', sans-serif;
   transition: all 0.25s ease;
-  position: relative;
-  overflow: hidden;
 }
 
 .singer-btn:hover {
@@ -393,5 +484,9 @@ body {
   }
   .time-box {
     padding: 0.85rem 0.25rem;
+  }
+  .cta-gold-btn {
+    padding: 0.9rem 1.4rem;
+    font-size: 0.85rem;
   }
 }
